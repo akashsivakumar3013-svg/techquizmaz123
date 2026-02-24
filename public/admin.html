@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="css/style.css">
+<title>Admin Login</title>
+</head>
+<body>
+
+<div class="logo-left"><img src="images/dcdc.png"></div>
+<div class="logo-right"><img src="images/ham.png"></div>
+
+<div class="title">TechQuiz</div>
+
+<div class="card">
+<h2>Admin Login</h2>
+
+<input type="password" id="pass" placeholder="Enter Passcode">
+
+<label>
+<input type="checkbox" onclick="togglePass()"> Show Passcode
+</label>
+
+<br><br>
+
+<button onclick="login()">Enter</button>
+</div>
+
+<script>
+function togglePass(){
+let x=document.getElementById("pass");
+x.type = x.type==="password" ? "text" : "password";
+}
+
+function login(){
+if(document.getElementById("pass").value==="akash@3003"){
+window.location.href="leaderboard.html?admin=true";
+}else{
+alert("Wrong Passcode");
+}
+}
+</script>
+
+</body>
+</html>

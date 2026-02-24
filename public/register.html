@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="css/style.css">
+<title>Team Registration</title>
+</head>
+<body>
+
+<div class="logo-left"><img src="images/dcdc.png"></div>
+<div class="logo-right"><img src="images/ham.png"></div>
+
+<div class="title">TechQuiz</div>
+
+<div class="card">
+<h2>Team Registration</h2>
+
+<input type="text" id="teamName" placeholder="Team Name" required>
+<input type="text" id="leadName" placeholder="Team Lead Name" required>
+<input type="text" id="member1" placeholder="Team Member 1" required>
+<input type="text" id="member2" placeholder="Team Member 2">
+<input type="text" id="member3" placeholder="Team Member 3">
+
+<button onclick="register()">Start Quiz</button>
+</div>
+
+<script>
+function register(){
+let teamName=document.getElementById("teamName").value;
+let leadName=document.getElementById("leadName").value;
+let member1=document.getElementById("member1").value;
+let member2=document.getElementById("member2").value;
+let member3=document.getElementById("member3").value;
+
+if(!teamName || !leadName || !member1){
+alert("Please fill required fields");
+return;
+}
+
+fetch("/register",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({teamName,leadName,member1,member2,member3})
+})
+.then(res=>res.json())
+.then(data=>{
+localStorage.setItem("teamId",data.id);
+window.location.href="quiz.html";
+});
+}
+</script>
+
+</body>
+</html>

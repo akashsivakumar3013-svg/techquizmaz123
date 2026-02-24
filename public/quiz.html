@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="css/style.css">
+<title>TechQuiz</title>
+
+<style>
+
+.quiz-wrapper{
+display:flex;
+justify-content:center;
+align-items:center;
+margin-top:40px;
+gap:70px;
+flex-wrap:wrap;
+}
+
+/* LEFT PALETTE */
+.palette{
+display:grid;
+grid-template-columns: repeat(5, 60px);
+gap:12px;
+}
+
+.palette button{
+width:60px;
+height:60px;
+border-radius:12px;
+border:none;
+font-weight:bold;
+cursor:pointer;
+background:#00f5ff;
+color:black;
+transition:0.3s;
+}
+
+.palette button:hover{
+transform:scale(1.05);
+}
+
+.palette .current{
+background:red;
+color:white;
+}
+
+.palette .answered{
+background:green;
+color:white;
+}
+
+/* QUESTION BOX */
+.question-box{
+width:650px;
+max-width:95%;
+padding:35px;
+border-radius:15px;
+border:2px solid #00f5ff;
+box-shadow:0 0 25px #00f5ff;
+background:rgba(0,255,255,0.05);
+text-align:center;
+}
+
+.option{
+padding:14px;
+margin:14px 0;
+border-radius:10px;
+border:1px solid #00f5ff;
+cursor:pointer;
+transition:0.3s;
+}
+
+.option:hover{
+background:rgba(0,255,255,0.1);
+}
+
+.option.selected{
+background:#00f5ff;
+color:black;
+font-weight:bold;
+}
+
+.buttons{
+margin-top:25px;
+}
+
+.buttons button{
+margin:5px;
+}
+
+/* MOBILE */
+@media(max-width:900px){
+.quiz-wrapper{
+flex-direction:column;
+}
+.palette{
+justify-content:center;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="logo-left">
+<img src="images/dcdc.png">
+</div>
+
+<div class="logo-right">
+<img src="images/ham.png">
+</div>
+
+<div class="title">TechQuiz</div>
+<h3 style="text-align:center;">Time Left: <span id="timer">20:00</span></h3>
+
+<div class="quiz-wrapper">
+
+<div class="palette" id="palette"></div>
+
+<div class="question-box">
+<div id="questionArea"></div>
+
+<div class="buttons">
+<button onclick="prev()">Previous</button>
+<button onclick="submitQuiz()">Submit</button>
+<button onclick="next()">Next</button>
+</div>
+</div>
+
+</div>
+
+<script>
+
+let submitted=false;
+
+/* ===== QUESTIONS ===== */
+
+let questions = [
+
+{q:"In a CE amplifier, output is phase shifted by:",a:["0°","90°","180°","270°"],c:2},
+{q:"Minimum bits required for 16 states:",a:["2","4","8","16"],c:1},
+{q:"Nyquist minimum sampling frequency:",a:["fm","2fm","4fm","8fm"],c:1},
+{q:"UART communication is:",a:["Synchronous","Asynchronous","Parallel","Hybrid"],c:1},
+{q:"CMOS static power (ideal):",a:["High","Zero","Infinite","Low"],c:1},
+
+{q:"Stable CT system poles lie in:",a:["Right half-plane","Left half-plane","Imaginary axis","On real axis"],c:1},
+{q:"FM bandwidth depends mainly on:",a:["Carrier amplitude","Modulation index","Load resistance","Frequency deviation only"],c:1},
+{q:"SPI synchronization uses:",a:["TX line","Clock (SCLK)","Interrupt","Data line"],c:1},
+{q:"Lossless line attenuation α equals:",a:["1","0","∞","2"],c:1},
+{q:"An FIR filter is always:",a:["Unstable","Stable","Oscillatory","Marginally stable"],c:1},
+
+{q:"Maximum power transfer when load equals:",a:["Source impedance","Complex conjugate of source impedance","Twice source impedance","Half source impedance"],c:1},
+{q:"Root locus shows variation of:",a:["Closed-loop poles","Input signal","Open-loop zeros only","Frequency response"],c:0},
+{q:"MOSFET saturation condition:",a:["VDS ≥ VGS − Vth","VGS = 0","VDS = 0","VDS < Vth"],c:0},
+{q:"Aliasing occurs when:",a:["fs ≥ 2fm","fs < 2fm","fs = 4fm","fs = fm"],c:1},
+{q:"Setup time violation causes:",a:["Increased gain","Metastability","Reduced bandwidth","Noise spike"],c:1},
+
+{q:"Shannon channel capacity:",a:["C = B log₂(1 + S/N)","C = S/N","C = B + S/N","C = 2B log(S/N)"],c:0},
+{q:"Controllability requires:",a:["Full rank controllability matrix","One pole at origin","Zero determinant","Diagonal matrix"],c:0},
+{q:"Intrinsic impedance of free space:",a:["75 Ω","377 Ω","50 Ω","120 Ω"],c:1},
+{q:"CMOS inverter delay depends on:",a:["Load capacitance","Carrier phase","Modulation index","Threshold voltage only"],c:0},
+{q:"Time convolution corresponds to:",a:["Addition in frequency domain","Multiplication in frequency domain","Differentiation","Integration"],c:1}
+
+];
+
+/* ===== SHUFFLE ===== */
+questions = questions.sort(()=>Math.random()-0.5);
+
+let index=0;
+let answers=new Array(20).fill(null);
+
+const palette=document.getElementById("palette");
+
+for(let i=0;i<20;i++){
+let btn=document.createElement("button");
+btn.innerText=i+1;
+btn.onclick=()=>{index=i;load();};
+palette.appendChild(btn);
+}
+
+function load(){
+
+let q=questions[index];
+
+let html=`<h3>${q.q}</h3>`;
+
+q.a.forEach((opt,i)=>{
+html+=`
+<div class="option ${answers[index]===i?'selected':''}"
+onclick="select(${i})">${opt}</div>
+`;
+});
+
+document.getElementById("questionArea").innerHTML=html;
+
+updatePalette();
+}
+
+function select(i){
+answers[index]=i;
+load();
+}
+
+function updatePalette(){
+palette.querySelectorAll("button").forEach((b,i)=>{
+b.classList.remove("current","answered");
+if(i===index){
+b.classList.add("current");
+}
+if(answers[i]!==null){
+b.classList.add("answered");
+}
+});
+}
+
+function next(){ if(index<19){ index++; load(); } }
+function prev(){ if(index>0){ index--; load(); } }
+
+function submitQuiz(){
+submitted=true;
+
+let score=0;
+questions.forEach((q,i)=>{
+if(answers[i]===q.c) score++;
+});
+
+let timeUsed=1200-totalTime;
+
+fetch("/updateScore/"+localStorage.getItem("teamId"),{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({score,timeTaken:timeUsed})
+}).then(()=>{
+localStorage.setItem("evaluation",
+JSON.stringify({questions,answers,score}));
+window.location.href="result.html";
+});
+}
+
+let totalTime=1200;
+
+setInterval(()=>{
+if(!submitted){
+totalTime--;
+document.getElementById("timer").innerText=
+Math.floor(totalTime/60)+":"+("0"+(totalTime%60)).slice(-2);
+if(totalTime<=0) submitQuiz();
+}
+},1000);
+
+/* ANTI-CHEAT ONLY ON TAB SWITCH */
+document.addEventListener("visibilitychange",()=>{
+if(document.hidden && !submitted){
+fetch("/disqualify/"+localStorage.getItem("teamId"),{method:"POST"});
+alert("Cheating detected! Disqualified.");
+window.location.href="leaderboard.html";
+}
+});
+
+load();
+
+</script>
+
+</body>
+</html>

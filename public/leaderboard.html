@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="css/style.css">
+<title>Leaderboard</title>
+</head>
+<body>
+
+<div class="logo-left"><img src="images/dcdc.png"></div>
+<div class="logo-right"><img src="images/ham.png"></div>
+
+<div class="title">TechQuiz</div>
+<h2 style="text-align:center;">Leaderboard</h2>
+
+<table>
+<thead>
+<tr id="headerRow">
+<th>Rank</th>
+<th>Team</th>
+<th>Score</th>
+<th>Time</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody id="tableData"></tbody>
+</table>
+
+<div style="text-align:center;margin-top:20px;">
+<button onclick="showWinner()">Show Winner</button>
+</div>
+
+<script>
+let isAdmin = window.location.search.includes("admin=true");
+
+if(isAdmin){
+document.getElementById("headerRow")
+.insertAdjacentHTML("beforeend","<th>Remove</th>");
+}
+
+fetch("/leaderboard")
+.then(res=>res.json())
+.then(data=>{
+
+let html="";
+
+data.forEach((team,index)=>{
+
+let medal="";
+if(index===0) medal="🥇";
+if(index===1) medal="🥈";
+if(index===2) medal="🥉";
+
+let remark=team.status==="Disqualified" ?
+"❌ Disqualified" : "✅ Qualified";
+
+html+=`
+<tr>
+<td>${medal || index+1}</td>
+<td>${team.teamName}</td>
+<td>${team.score}</td>
+<td>${team.timeTaken}</td>
+<td>${remark}</td>
+${isAdmin?`<td><button onclick="removeTeam(${team.id})">Remove</button></td>`:""}
+</tr>
+`;
+});
+
+document.getElementById("tableData").innerHTML=html;
+
+});
+
+function removeTeam(id){
+if(confirm("Remove this team?")){
+fetch("/remove/"+id,{method:"POST"})
+.then(()=>location.reload());
+}
+}
+
+function showWinner(){
+fetch("/leaderboard")
+.then(res=>res.json())
+.then(data=>{
+if(data.length>0){
+alert("🏆 Winner: "+data[0].teamName);
+}
+});
+}
+</script>
+
+</body>
+</html>

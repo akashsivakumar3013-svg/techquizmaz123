@@ -1,0 +1,74 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: radial-gradient(circle at top, #001f3f, #000814);
+  color: #00f5ff;
+}
+
+/* Circuit glow container */
+.card {
+  background: rgba(0,255,255,0.05);
+  border: 2px solid #00f5ff;
+  box-shadow: 0 0 20px #00f5ff;
+  border-radius: 15px;
+  padding: 30px;
+  width: 400px;
+  margin: 60px auto;
+  text-align: center;
+}
+
+/* Logos */
+.logo-left { position: fixed; top:15px; left:20px; }
+.logo-right { position: fixed; top:15px; right:20px; }
+.logo-left img, .logo-right img { width:70px; }
+
+/* Title */
+.title {
+  text-align:center;
+  font-size:40px;
+  margin-top:100px;
+  font-weight:bold;
+  background: linear-gradient(90deg,#00f5ff,#ff00cc,#00f5ff);
+  -webkit-background-clip:text;
+  color:transparent;
+  animation: hue 4s infinite linear;
+}
+@keyframes hue { 0%{filter:hue-rotate(0deg);} 100%{filter:hue-rotate(360deg);} }
+
+/* Inputs */
+input {
+  width:100%;
+  padding:10px;
+  margin:10px 0;
+  border-radius:8px;
+  border:none;
+  outline:none;
+}
+
+/* Buttons */
+button {
+  padding:10px 20px;
+  background:#00f5ff;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:bold;
+}
+button:hover { background:#00c3cc; }
+
+/* Leaderboard */
+table {
+  width:90%;
+  margin:40px auto;
+  border-collapse:collapse;
+}
+th, td {
+  border:1px solid #00f5ff;
+  padding:12px;
+  text-align:center;
+}
+
+/* Mobile */
+@media(max-width:768px){
+  .card { width:90%; }
+}

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="css/style.css">
+<title>TechQuiz - Result</title>
+</head>
+<body>
+
+<div class="logo-left"><img src="images/dcdc.png"></div>
+<div class="logo-right"><img src="images/ham.png"></div>
+
+<div class="title">TechQuiz</div>
+
+<div style="text-align:center;margin-top:40px;">
+<h2>Quiz Completed</h2>
+<h3 id="team"></h3>
+<h3 id="score"></h3>
+<h3 id="time"></h3>
+</div>
+
+<div style="width:90%;max-width:800px;margin:auto;margin-top:40px;">
+<h2>Evaluation</h2>
+<div id="evaluation" style="margin-top:20px;"></div>
+</div>
+
+<div style="text-align:center;margin-top:30px;">
+<button onclick="location.href='leaderboard.html'">
+View Leaderboard
+</button>
+</div>
+
+<script>
+let teamId = localStorage.getItem("teamId");
+let evalData = JSON.parse(localStorage.getItem("evaluation"));
+
+/* Load team details */
+fetch("/leaderboard")
+.then(res=>res.json())
+.then(data=>{
+let team = data.find(t=>t.id == teamId);
+
+if(team){
+document.getElementById("team").innerText = "Team: " + team.teamName;
+document.getElementById("score").innerText = "Score: " + team.score + "/20";
+document.getElementById("time").innerText = "Time Taken: " + team.timeTaken + " sec";
+}
+});
+
+/* Evaluation */
+let html = "";
+
+if(evalData && evalData.questions){
+
+evalData.questions.forEach((q,i)=>{
+
+if(evalData.answers[i] !== q.c){
+
+html += `
+<div style="margin-bottom:20px;padding:15px;border:1px solid #00f5ff;border-radius:10px;">
+<b>Q${i+1}:</b> ${q.q}<br><br>
+<b>Your Answer:</b> ${evalData.answers[i] != null ? q.a[evalData.answers[i]] : "Not Answered"}<br>
+<b>Correct Answer:</b> ${q.a[q.c]}
+</div>
+`;
+
+}
+
+});
+
+if(html === ""){
+html = "<h3>🎉 All answers correct! Excellent performance.</h3>";
+}
+
+}else{
+html = "<h3>Evaluation data not available.</h3>";
+}
+
+document.getElementById("evaluation").innerHTML = html;
+
+</script>
+
+</body>
+</html>

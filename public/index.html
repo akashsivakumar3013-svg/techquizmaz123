@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechQuiz</title>
+
+<style>
+
+body{
+margin:0;
+font-family: 'Segoe UI', sans-serif;
+background:
+radial-gradient(circle at 20% 30%, #ff00cc 0%, transparent 35%),
+radial-gradient(circle at 80% 70%, #00f5ff 0%, transparent 35%),
+radial-gradient(circle at 50% 50%, #00ff88 0%, transparent 40%),
+#000814;
+color:white;
+overflow:hidden;
+}
+
+/* LOGOS */
+.logo-left{
+position:absolute;
+top:20px;
+left:20px;
+}
+.logo-right{
+position:absolute;
+top:20px;
+right:20px;
+}
+.logo-left img,
+.logo-right img{
+width:80px;
+height:80px;
+object-fit:contain;
+}
+
+/* CENTER CONTENT */
+.container{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+
+/* Animated Title */
+.title{
+font-size:60px;
+font-weight:bold;
+background: linear-gradient(90deg,#ff00cc,#00f5ff,#00ff88,#ffcc00);
+background-size:300%;
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+animation: glow 6s linear infinite;
+margin-bottom:20px;
+}
+
+@keyframes glow{
+0%{background-position:0%;}
+100%{background-position:300%;}
+}
+
+.subtitle{
+font-size:22px;
+margin:10px 0;
+letter-spacing:1px;
+}
+
+.ready-btn{
+margin-top:30px;
+padding:15px 40px;
+font-size:18px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+background:#00f5ff;
+color:black;
+font-weight:bold;
+box-shadow:0 0 15px #00f5ff;
+transition:0.3s;
+}
+
+.ready-btn:hover{
+background:#00ff88;
+box-shadow:0 0 25px #00ff88;
+transform:scale(1.05);
+}
+
+/* Responsive */
+@media(max-width:600px){
+.title{
+font-size:36px;
+}
+.subtitle{
+font-size:18px;
+}
+.logo-left img,
+.logo-right img{
+width:60px;
+height:60px;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="logo-left">
+<img src="images/dcdc.png">
+</div>
+
+<div class="logo-right">
+<img src="images/ham.png">
+</div>
+
+<div class="container">
+
+<div class="title">TechQuiz</div>
+
+<div class="subtitle">WELCOME TO THE GRAND TECH HUNT</div>
+<div class="subtitle">WELCOME TO THE TECHQUIZ</div>
+<div class="subtitle">ARE YOU READY FOR THE QUIZ?</div>
+
+<button class="ready-btn" onclick="start()">READY</button>
+
+</div>
+
+<script>
+function start(){
+window.location.href="role.html";
+}
+</script>
+
+</body>
+</html>
